@@ -1,20 +1,14 @@
 # LAB | Linux Permissions: The Leaky Server
 
+**In short:** some files on a practice server have the wrong owner or permissions. You find every problem first, fix them all in one script, and prove that the fix works.
+
+| You start with | You finish with |
+|----------------|-----------------|
+| a server where the `intern` user can read the database password, and a deploy that fails with `Permission denied` | a `fix.sh` script that repairs everything, a green `verify.sh`, and an answer to "why not just `chmod -R 777`?" |
+
 ## The situation
 
-```text
-PRACTICAL INTERVIEW - Platform engineer, Clippy
-Panel   : Rui (staff engineer), Aisha (security lead)
-Format  : you work on a real, disposable server. The panel watches what you type, not what you say.
-Rounds  : 1 Investigate   2 Fix   3 Defend   4 The quick fix (optional)
-Pass    : the verifier is green and you can explain every command
-```
-
-Aisha slides a printout across the table. It is the nightly scan of Clippy's **staging server**, with one line in red:
-
-> `HIGH: unprivileged user 'intern' can read database credentials on clippy-staging`
-
-Rui adds, calmly: *"And the deploy of 17:52 failed with `Permission denied`. The developer on call is one tired click away from typing `chmod -R 777`. You have an hour. Think out loud, and do not touch anything until you know what is wrong."*
+This lab is a practical job interview. Rui, a staff engineer, hands you a staging server with two problems: a security scan found that the `intern` user can read database passwords, and the last deploy failed with `Permission denied`. His only rule: *"Look first. Do not change anything until you know what is wrong."* The interview has four rounds: investigate, fix, defend your fix, and an optional round about the quick fix everyone suggests.
 
 > **Your mission**
 > - Investigate the server like an auditor: find **every** permission problem, without changing anything yet
@@ -22,7 +16,7 @@ Rui adds, calmly: *"And the deploy of 17:52 failed with `Permission denied`. The
 > - Prove the fix works with the verifier and by trying to break in as `intern`
 > - See, with your own eyes, why `chmod -R 777` is never the answer
 
-**Words in this story:** a *staging server* is a copy of the real (production) server, used to test before customers see anything. *Least privilege* means every user and program gets only the rights it needs, nothing more. *Credentials* are passwords and keys.
+**Words in this story:** a *staging server* is a copy of the real (production) server, used to test before customers see anything. *Least privilege* means every user and program gets only the rights it needs, nothing more.
 
 **Time:** 90 min | **Cost:** free | **You need:** your Ubuntu environment (WSL on Windows, or your OrbStack machine on Mac) and `sudo`
 
